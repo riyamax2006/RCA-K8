@@ -1,0 +1,1 @@
+{"fault": "pod_kill", "target": "cartservice", "node": null, "truth": "svc:cartservice", "start": "2026-12-01T16:28:34.792524Z", "start_unix": 1796142514.792524, "end_unix": 1796142604.8635101}

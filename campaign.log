@@ -1,0 +1,161 @@
+/Users/riyaks/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[campaign] verified kubectl context: kind-rca
+[campaign] schedule=24, already_done=4, to_run=20, next_idx=4
+
+[campaign] === (1/20) idx=004 fault=cpu_starvation target=recommendationservice ===
+$ kubectl set resources deploy/recommendationservice --requests=cpu=10m --limits=cpu=10m -n default
+[campaign] injected at 2026-12-01T17:05:02.589157Z; holding 45s...
+$ kubectl rollout undo deploy/recommendationservice -n default
+[campaign] all default pods Ready in 20.3s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_004.json (T=121, events=40)
+
+[campaign] === (2/20) idx=005 fault=cpu_starvation target=checkoutservice ===
+$ kubectl set resources deploy/checkoutservice --requests=cpu=10m --limits=cpu=10m -n default
+[campaign] injected at 2026-12-01T17:07:39.425783Z; holding 45s...
+$ kubectl rollout undo deploy/checkoutservice -n default
+[campaign] all default pods Ready in 5.1s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_005.json (T=121, events=46)
+
+[campaign] === (3/20) idx=006 fault=oom_kill target=productcatalogservice ===
+$ kubectl set resources deploy/productcatalogservice --requests=memory=37Mi --limits=memory=37Mi -n default
+[campaign] injected at 2026-12-01T17:10:01.089873Z; holding 45s...
+$ kubectl rollout undo deploy/productcatalogservice -n default
+[campaign] all default pods Ready in 5.1s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_006.json (T=121, events=51)
+
+[campaign] === (4/20) idx=007 fault=oom_kill target=recommendationservice ===
+$ kubectl set resources deploy/recommendationservice --requests=memory=34Mi --limits=memory=34Mi -n default
+[campaign] injected at 2026-12-01T17:12:22.699993Z; holding 45s...
+$ kubectl rollout undo deploy/recommendationservice -n default
+[campaign] all default pods Ready in 15.3s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_007.json (T=121, events=59)
+
+[campaign] === (5/20) idx=008 fault=dependency_scaled_zero target=recommendationservice ===
+$ kubectl scale deploy/recommendationservice --replicas=0 -n default
+[campaign] injected at 2026-12-01T17:14:54.199648Z; holding 45s...
+$ kubectl scale deploy/recommendationservice --replicas=1 -n default
+[campaign] all default pods Ready in 15.3s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_008.json (T=121, events=35)
+
+[campaign] === (6/20) idx=009 fault=oom_kill target=checkoutservice ===
+$ kubectl set resources deploy/checkoutservice --requests=memory=27Mi --limits=memory=27Mi -n default
+[campaign] injected at 2026-12-01T17:17:25.864971Z; holding 45s...
+$ kubectl rollout undo deploy/checkoutservice -n default
+[campaign] all default pods Ready in 5.1s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_009.json (T=121, events=50)
+
+[campaign] === (7/20) idx=010 fault=dependency_scaled_zero target=productcatalogservice ===
+$ kubectl scale deploy/productcatalogservice --replicas=0 -n default
+[campaign] injected at 2026-12-01T17:19:47.559431Z; holding 45s...
+$ kubectl scale deploy/productcatalogservice --replicas=1 -n default
+[campaign] all default pods Ready in 5.1s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_010.json (T=121, events=26)
+
+[campaign] === (8/20) idx=011 fault=pod_kill target=recommendationservice ===
+$ kubectl delete pod -l app=recommendationservice --grace-period=0 --force -n default
+[campaign] injected at 2026-12-01T17:22:09.237848Z; holding 45s...
+[campaign] all default pods Ready in 0.1s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_011.json (T=121, events=17)
+
+[campaign] === (9/20) idx=012 fault=pod_kill target=productcatalogservice ===
+$ kubectl delete pod -l app=productcatalogservice --grace-period=0 --force -n default
+[campaign] injected at 2026-12-01T17:24:25.977686Z; holding 45s...
+[campaign] all default pods Ready in 0.1s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_012.json (T=121, events=7)
+
+[campaign] === (10/20) idx=013 fault=cpu_starvation target=productcatalogservice ===
+$ kubectl set resources deploy/productcatalogservice --requests=cpu=10m --limits=cpu=10m -n default
+[campaign] injected at 2026-12-01T17:26:42.663826Z; holding 45s...
+$ kubectl rollout undo deploy/productcatalogservice -n default
+[campaign] all default pods Ready in 10.2s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_013.json (T=121, events=35)
+
+[campaign] === (11/20) idx=014 fault=dependency_scaled_zero target=checkoutservice ===
+$ kubectl scale deploy/checkoutservice --replicas=0 -n default
+[campaign] injected at 2026-12-01T17:29:09.363666Z; holding 45s...
+$ kubectl scale deploy/checkoutservice --replicas=1 -n default
+[campaign] all default pods Ready in 5.1s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_014.json (T=121, events=31)
+
+[campaign] === (12/20) idx=015 fault=pod_kill target=checkoutservice ===
+$ kubectl delete pod -l app=checkoutservice --grace-period=0 --force -n default
+[campaign] injected at 2026-12-01T17:31:31.065271Z; holding 45s...
+[campaign] all default pods Ready in 0.1s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_015.json (T=121, events=14)
+
+[campaign] === (13/20) idx=016 fault=cpu_starvation target=adservice ===
+$ kubectl set resources deploy/adservice --requests=cpu=10m --limits=cpu=10m -n default
+[campaign] injected at 2026-12-01T17:33:48.091002Z; holding 45s...
+$ kubectl rollout undo deploy/adservice -n default
+[campaign] all default pods Ready in 71.2s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_016.json (T=121, events=25)
+
+[campaign] === (14/20) idx=017 fault=oom_kill target=adservice ===
+$ kubectl set resources deploy/adservice --requests=memory=99Mi --limits=memory=99Mi -n default
+[campaign] injected at 2026-12-01T17:37:16.438509Z; holding 45s...
+Failed to create PreventUserIdleSystemSleep assertion
+/Users/riyaks/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Traceback (most recent call last):
+  File "/Users/riyaks/Downloads/rca-k8s/infra/campaign.py", line 178, in <module>
+    main()
+  File "/Users/riyaks/Downloads/rca-k8s/infra/campaign.py", line 107, in main
+    check_context()
+  File "/Users/riyaks/Downloads/rca-k8s/infra/campaign.py", line 39, in check_context
+    ctx = _sh('kubectl config current-context')
+  File "/Users/riyaks/Downloads/rca-k8s/infra/campaign.py", line 34, in _sh
+    raise RuntimeError(f'{cmd}\n{r.stderr.strip()}')
+RuntimeError: kubectl config current-context
+/bin/sh: kubectl: command not found
+/Users/riyaks/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[campaign] verified kubectl context: kind-rca
+[campaign] schedule=24, already_done=17, to_run=7, next_idx=17
+
+[campaign] === (1/7) idx=017 fault=oom_kill target=adservice ===
+$ kubectl set resources deploy/adservice --requests=memory=132Mi --limits=memory=132Mi -n default
+[campaign] injected at 2026-12-02T02:39:06.143335Z; holding 45s...
+$ kubectl rollout undo deploy/adservice -n default
+[campaign] all default pods Ready in 50.9s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_017.json (T=121, events=25)
+
+[campaign] === (2/7) idx=018 fault=dependency_scaled_zero target=emailservice ===
+$ kubectl scale deploy/emailservice --replicas=0 -n default
+[campaign] injected at 2026-12-02T02:42:13.707193Z; holding 45s...
+$ kubectl scale deploy/emailservice --replicas=1 -n default
+[campaign] all default pods Ready in 15.3s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_018.json (T=121, events=15)
+
+[campaign] === (3/7) idx=019 fault=cpu_starvation target=emailservice ===
+$ kubectl set resources deploy/emailservice --requests=cpu=10m --limits=cpu=10m -n default
+[campaign] injected at 2026-12-02T02:44:45.445003Z; holding 45s...
+$ kubectl rollout undo deploy/emailservice -n default
+[campaign] all default pods Ready in 20.4s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_019.json (T=121, events=53)
+
+[campaign] === (4/7) idx=020 fault=dependency_scaled_zero target=adservice ===
+$ kubectl scale deploy/adservice --replicas=0 -n default
+[campaign] injected at 2026-12-02T02:47:22.397922Z; holding 45s...
+$ kubectl scale deploy/adservice --replicas=1 -n default
+[campaign] all default pods Ready in 50.9s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_020.json (T=121, events=29)
+
+[campaign] === (5/7) idx=021 fault=pod_kill target=emailservice ===
+$ kubectl delete pod -l app=emailservice --grace-period=0 --force -n default
+[campaign] injected at 2026-12-02T02:50:29.993987Z; holding 45s...
+[campaign] all default pods Ready in 0.1s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_021.json (T=121, events=12)
+
+[campaign] === (6/7) idx=022 fault=oom_kill target=emailservice ===
+$ kubectl set resources deploy/emailservice --requests=memory=33Mi --limits=memory=33Mi -n default
+[campaign] injected at 2026-12-02T02:52:46.660377Z; holding 45s...
+$ kubectl rollout undo deploy/emailservice -n default
+[campaign] all default pods Ready in 15.3s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_022.json (T=121, events=43)
+
+[campaign] === (7/7) idx=023 fault=pod_kill target=adservice ===
+$ kubectl delete pod -l app=adservice --grace-period=0 --force -n default
+[campaign] injected at 2026-12-02T02:55:18.774260Z; holding 45s...
+[campaign] all default pods Ready in 5.2s; settling 90s...
+[campaign] saved /Users/riyaks/Downloads/rca-k8s/campaign/ep_023.json (T=121, events=23)

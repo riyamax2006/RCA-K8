@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cross-Signal RCA Dashboard — REAL DATA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#fff;--fg:#0b1f4d;--mut:#5a6785;--card:#f3f6fb;--line:#c9d3e6;--acc:#c00000;--ok:#0d6e3b}
+@media(prefers-color-scheme:dark){:root{--bg:#10162a;--fg:#e6ecff;--mut:#9fb0d6;--card:#192142;--line:#2b3866;--acc:#ff6b6b;--ok:#3cd070}}
+body{margin:0;font:14px/1.45 Georgia,serif;background:var(--bg);color:var(--fg)}
+header{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1{margin:0;font-size:20px;color:var(--acc)}
+.real-pill{background:var(--ok);color:#fff;font:bold 12px/1 sans-serif;padding:5px 10px;border-radius:4px;letter-spacing:.5px}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:14px 20px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+h2{margin:0 0 8px;font-size:15px}select{font:inherit;padding:4px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;font-size:13px}
+.tl div{padding:3px 0;border-bottom:1px dashed var(--line)}.cause{color:var(--acc);font-weight:bold}.mut{color:var(--mut)}
+.badge{display:inline-block;background:var(--acc);color:#fff;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+svg text{fill:var(--fg);font-size:11px}
+</style></head><body>
+<header>
+  <div><h1>Cross-Signal Root Cause Analyzer for Kubernetes Microservices</h1><div class="mut" id="src">Loading real-cluster results...</div></div>
+  <span class="real-pill">REAL DATA</span>
+</header>
+<main>
+<section class="card"><h2>Causal graph &nbsp; <select id="sel"></select></h2>
+<svg id="g" viewBox="0 0 960 540" width="100%" role="img" aria-label="service graph colored by root-cause score"></svg>
+<div class="mut">Circle = service, square = node. Redder = higher root-cause score. Black outline = ground truth.</div></section>
+<section>
+<div class="card"><h2>Ranked root causes</h2><table id="rank"></table></div><br>
+<div class="card"><h2>Explanation</h2><div id="sum"></div><div class="tl" id="tl"></div></div></section>
+<section class="card" style="grid-column:1/-1"><h2>Evaluation summary</h2><table id="summary"></table></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function col(v,m){const t=Math.min(1,v/m);return `rgb(255,${Math.round(245-200*t)},${Math.round(245-200*t)})`}
+function draw(examples,i){
+ const e=examples[i],m=Math.max(...e.nodes.map(n=>n.score))||1,P={};
+ e.nodes.forEach(n=>P[n.id]=n);let h='';
+ e.edges.forEach(([a,b])=>{const A=P['svc:'+a],B=P['svc:'+b];if(A&&B)h+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#8a97b8" stroke-width="1.2"/>`});
+ Object.entries(e.placement).forEach(([s,n])=>{const A=P['svc:'+s],B=P['node:'+n];if(A&&B)h+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#8a97b8" stroke-dasharray="3 4" opacity=".35"/>`});
+ e.nodes.forEach(n=>{const t=n.id===e.truth,s=t?'stroke="#000" stroke-width="3"':'stroke="#5a6785"';
+  h+=n.kind==='node'?`<rect x="${n.x-22}" y="${n.y-16}" width="44" height="32" fill="${col(n.score,m)}" ${s}/>`:`<circle cx="${n.x}" cy="${n.y}" r="20" fill="${col(n.score,m)}" ${s}/>`;
+  h+=`<text x="${n.x}" y="${n.y+(n.kind==='node'?30:34)}" text-anchor="middle">${n.id.split(':')[1]}</text>`});
+ $('g').innerHTML=h;
+ $('rank').innerHTML='<tr><th>#</th><th>Candidate</th><th>Score</th></tr>'+e.ranked.map((r,k)=>`<tr><td>${k+1}</td><td>${r[0]}${r[0]===e.truth?'<span class="badge">truth</span>':''}</td><td>${r[1].toFixed(4)}</td></tr>`).join('');
+ $('sum').textContent=e.summary;
+ $('tl').innerHTML=e.timeline.map(t=>`<div class="${t.role}"><span class="mut">${t.t_rel>=0?'+':''}${t.t_rel}s</span> [${t.role}] ${t.text}</div>`).join('');
+}
+(async ()=>{
+  let res=null, demo=null;
+  try{const r=await fetch('../results/results.json'); if(r.ok) res=await r.json();}catch(e){}
+  try{const r=await fetch('../demo/last_episode.json'); if(r.ok) demo=await r.json();}catch(e){}
+  const examples=[];
+  if(demo&&demo.dashboard) examples.push(Object.assign({},demo.dashboard,{fault:'LIVE DEMO: '+demo.dashboard.fault}));
+  if(res&&res.examples) examples.push(...res.examples);
+  if(!examples.length){$('src').textContent='REAL DATA: waiting for results/results.json or demo/last_episode.json (serve repo root via HTTP).';return;}
+  $('src').textContent='REAL DATA | '+(res?`source: ${res.config.source} | episodes: ${res.config.episodes}`:'demo/last_episode.json');
+  examples.forEach((e,i)=>{const o=document.createElement('option');o.value=i;o.textContent=e.fault;$('sel').appendChild(o)});
+  $('sel').onchange=ev=>draw(examples,+ev.target.value);
+  draw(examples,0);
+  if(res&&res.summary){
+    $('summary').innerHTML='<tr><th>Method</th><th>Top-1 %</th><th>Top-3 %</th><th>Detect Rate %</th><th>Detect (s)</th><th>Diagnose (ms)</th></tr>'+res.summary.map(r=>`<tr><td>${r.method}</td><td>${r.top1}</td><td>${r.top3}</td><td>${r.detect_rate}</td><td>${r.detect_s}</td><td>${r.diagnose_ms}</td></tr>`).join('');
+  }else{
+    $('summary').innerHTML='<tr><td class="mut">Run python3 rca/evaluate_real.py to populate results/results.json.</td></tr>';
+  }
+})();
+</script></body></html>

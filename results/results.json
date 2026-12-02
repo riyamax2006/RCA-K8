@@ -1,0 +1,1152 @@
+{
+ "config": {
+  "episodes": 24,
+  "traced_episodes": 16,
+  "untraced_episodes": 8,
+  "faults": [
+   "cpu_starvation",
+   "dependency_scaled_zero",
+   "oom_kill",
+   "pod_kill"
+  ],
+  "source": "REAL DATA (kind-rca cluster)"
+ },
+ "summary": [
+  {
+   "method": "Ours (all signals)",
+   "top1": 95.8,
+   "top3": 100.0,
+   "diagnose_ms": 11.7,
+   "detect_s": 25.2,
+   "detect_rate": 62.5
+  },
+  {
+   "method": "Ours, no metrics",
+   "top1": 91.7,
+   "top3": 95.8,
+   "diagnose_ms": 2.7,
+   "detect_s": 25.2,
+   "detect_rate": 62.5
+  },
+  {
+   "method": "Ours, no traces",
+   "top1": 95.8,
+   "top3": 100.0,
+   "diagnose_ms": 5.3,
+   "detect_s": 25.2,
+   "detect_rate": 62.5
+  },
+  {
+   "method": "Ours, no logs",
+   "top1": 95.8,
+   "top3": 100.0,
+   "diagnose_ms": 5.3,
+   "detect_s": 25.2,
+   "detect_rate": 62.5
+  },
+  {
+   "method": "Ours, no events",
+   "top1": 91.7,
+   "top3": 91.7,
+   "diagnose_ms": 6.5,
+   "detect_s": 25.2,
+   "detect_rate": 62.5
+  },
+  {
+   "method": "Ours (CUSUM detector)",
+   "top1": 87.5,
+   "top3": 100.0,
+   "diagnose_ms": 9.6,
+   "detect_s": 25.2,
+   "detect_rate": 62.5
+  },
+  {
+   "method": "Baseline: latency-only",
+   "top1": 8.3,
+   "top3": 25.0,
+   "diagnose_ms": 0.4,
+   "detect_s": 25.2,
+   "detect_rate": 62.5
+  },
+  {
+   "method": "Baseline: trace-only",
+   "top1": 8.3,
+   "top3": 20.8,
+   "diagnose_ms": 0.7,
+   "detect_s": 25.2,
+   "detect_rate": 62.5
+  },
+  {
+   "method": "Baseline: MicroRCA-style",
+   "top1": 33.3,
+   "top3": 87.5,
+   "diagnose_ms": 4.3,
+   "detect_s": 25.2,
+   "detect_rate": 62.5
+  }
+ ],
+ "per_fault": {
+  "Ours (all signals)": {
+   "cpu_starvation": [
+    83.3,
+    100.0
+   ],
+   "dependency_scaled_zero": [
+    100.0,
+    100.0
+   ],
+   "oom_kill": [
+    100.0,
+    100.0
+   ],
+   "pod_kill": [
+    100.0,
+    100.0
+   ]
+  },
+  "Baseline: latency-only": {
+   "cpu_starvation": [
+    16.7,
+    16.7
+   ],
+   "dependency_scaled_zero": [
+    0.0,
+    0.0
+   ],
+   "oom_kill": [
+    0.0,
+    33.3
+   ],
+   "pod_kill": [
+    16.7,
+    50.0
+   ]
+  },
+  "Baseline: trace-only": {
+   "cpu_starvation": [
+    16.7,
+    16.7
+   ],
+   "dependency_scaled_zero": [
+    0.0,
+    0.0
+   ],
+   "oom_kill": [
+    0.0,
+    16.7
+   ],
+   "pod_kill": [
+    16.7,
+    50.0
+   ]
+  },
+  "Baseline: MicroRCA-style": {
+   "cpu_starvation": [
+    16.7,
+    83.3
+   ],
+   "dependency_scaled_zero": [
+    16.7,
+    83.3
+   ],
+   "oom_kill": [
+    50.0,
+    100.0
+   ],
+   "pod_kill": [
+    50.0,
+    83.3
+   ]
+  }
+ },
+ "traced_vs_untraced": {
+  "Ours (all signals)": {
+   "traced": [
+    100.0,
+    100.0,
+    16
+   ],
+   "untraced": [
+    87.5,
+    100.0,
+    8
+   ]
+  },
+  "Baseline: latency-only": {
+   "traced": [
+    12.5,
+    37.5,
+    16
+   ],
+   "untraced": [
+    0.0,
+    0.0,
+    8
+   ]
+  },
+  "Baseline: trace-only": {
+   "traced": [
+    12.5,
+    31.2,
+    16
+   ],
+   "untraced": [
+    0.0,
+    0.0,
+    8
+   ]
+  },
+  "Baseline: MicroRCA-style": {
+   "traced": [
+    43.8,
+    100.0,
+    16
+   ],
+   "untraced": [
+    12.5,
+    62.5,
+    8
+   ]
+  }
+ },
+ "examples": [
+  {
+   "fault": "cpu_starvation",
+   "truth": "svc:cartservice",
+   "ranked": [
+    [
+     "svc:paymentservice",
+     0.06069
+    ],
+    [
+     "svc:emailservice",
+     0.03543
+    ],
+    [
+     "svc:cartservice",
+     0.03489
+    ],
+    [
+     "svc:frontend",
+     0.03396
+    ],
+    [
+     "svc:checkoutservice",
+     0.01202
+    ]
+   ],
+   "nodes": [
+    {
+     "id": "svc:paymentservice",
+     "x": 700,
+     "y": 380,
+     "score": 0.06069,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:emailservice",
+     "x": 700,
+     "y": 300,
+     "score": 0.03543,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:cartservice",
+     "x": 380,
+     "y": 200,
+     "score": 0.03489,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:frontend",
+     "x": 90,
+     "y": 230,
+     "score": 0.03396,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:checkoutservice",
+     "x": 380,
+     "y": 360,
+     "score": 0.01202,
+     "kind": "svc"
+    },
+    {
+     "id": "node:rca-worker2",
+     "x": 620,
+     "y": 490,
+     "score": 0.00302,
+     "kind": "node"
+    },
+    {
+     "id": "svc:productcatalogservice",
+     "x": 700,
+     "y": 60,
+     "score": 0.00175,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:shippingservice",
+     "x": 380,
+     "y": 280,
+     "score": 0.00168,
+     "kind": "svc"
+    },
+    {
+     "id": "node:rca-worker",
+     "x": 330,
+     "y": 490,
+     "score": 0.00162,
+     "kind": "node"
+    },
+    {
+     "id": "svc:redis-cart",
+     "x": 700,
+     "y": 220,
+     "score": 0.00157,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:recommendationservice",
+     "x": 380,
+     "y": 120,
+     "score": 0.00153,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:currencyservice",
+     "x": 700,
+     "y": 140,
+     "score": 0.00101,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:adservice",
+     "x": 380,
+     "y": 40,
+     "score": 0.0009,
+     "kind": "svc"
+    }
+   ],
+   "edges": [
+    [
+     "frontend",
+     "productcatalogservice"
+    ],
+    [
+     "frontend",
+     "currencyservice"
+    ],
+    [
+     "frontend",
+     "cartservice"
+    ],
+    [
+     "frontend",
+     "recommendationservice"
+    ],
+    [
+     "frontend",
+     "shippingservice"
+    ],
+    [
+     "frontend",
+     "checkoutservice"
+    ],
+    [
+     "frontend",
+     "adservice"
+    ],
+    [
+     "checkoutservice",
+     "cartservice"
+    ],
+    [
+     "checkoutservice",
+     "productcatalogservice"
+    ],
+    [
+     "checkoutservice",
+     "currencyservice"
+    ],
+    [
+     "checkoutservice",
+     "shippingservice"
+    ],
+    [
+     "checkoutservice",
+     "emailservice"
+    ],
+    [
+     "checkoutservice",
+     "paymentservice"
+    ],
+    [
+     "recommendationservice",
+     "productcatalogservice"
+    ],
+    [
+     "cartservice",
+     "redis-cart"
+    ]
+   ],
+   "placement": {
+    "frontend": "rca-worker",
+    "checkoutservice": "rca-worker",
+    "cartservice": "rca-worker2",
+    "productcatalogservice": "rca-worker2",
+    "currencyservice": "rca-worker",
+    "paymentservice": "rca-worker2",
+    "shippingservice": "rca-worker2",
+    "emailservice": "rca-worker",
+    "recommendationservice": "rca-worker2",
+    "adservice": "rca-worker",
+    "redis-cart": "rca-worker2"
+   },
+   "summary": "Most likely root cause: svc:paymentservice. Sequence: CPU anomaly on svc:paymentservice (metrics) -> CPU anomaly on pod:paymentservice-0 (metrics) -> latency anomaly on svc:paymentservice (metrics) -> span self-time anomaly on svc:paymentservice (traces) -> latency anomaly on svc:frontend (metrics)",
+   "timeline": [
+    {
+     "t_rel": -50,
+     "role": "cause",
+     "text": "CPU anomaly on svc:paymentservice (metrics)"
+    },
+    {
+     "t_rel": -50,
+     "role": "cause",
+     "text": "CPU anomaly on pod:paymentservice-0 (metrics)"
+    },
+    {
+     "t_rel": -24,
+     "role": "cause",
+     "text": "latency anomaly on svc:paymentservice (metrics)"
+    },
+    {
+     "t_rel": -24,
+     "role": "cause",
+     "text": "span self-time anomaly on svc:paymentservice (traces)"
+    },
+    {
+     "t_rel": -2,
+     "role": "effect",
+     "text": "latency anomaly on svc:frontend (metrics)"
+    },
+    {
+     "t_rel": -2,
+     "role": "effect",
+     "text": "span self-time anomaly on svc:frontend (traces)"
+    },
+    {
+     "t_rel": 0,
+     "role": "effect",
+     "text": "latency anomaly on svc:checkoutservice (metrics)"
+    }
+   ]
+  },
+  {
+   "fault": "dependency_scaled_zero",
+   "truth": "svc:cartservice",
+   "ranked": [
+    [
+     "svc:cartservice",
+     0.05257
+    ],
+    [
+     "svc:frontend",
+     0.04246
+    ],
+    [
+     "svc:paymentservice",
+     0.04051
+    ],
+    [
+     "node:rca-worker2",
+     0.00373
+    ],
+    [
+     "svc:productcatalogservice",
+     0.00243
+    ]
+   ],
+   "nodes": [
+    {
+     "id": "svc:cartservice",
+     "x": 380,
+     "y": 200,
+     "score": 0.05257,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:frontend",
+     "x": 90,
+     "y": 230,
+     "score": 0.04246,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:paymentservice",
+     "x": 700,
+     "y": 380,
+     "score": 0.04051,
+     "kind": "svc"
+    },
+    {
+     "id": "node:rca-worker2",
+     "x": 620,
+     "y": 490,
+     "score": 0.00373,
+     "kind": "node"
+    },
+    {
+     "id": "svc:productcatalogservice",
+     "x": 700,
+     "y": 60,
+     "score": 0.00243,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:recommendationservice",
+     "x": 380,
+     "y": 120,
+     "score": 0.00219,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:shippingservice",
+     "x": 380,
+     "y": 280,
+     "score": 0.00198,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:redis-cart",
+     "x": 700,
+     "y": 220,
+     "score": 0.00195,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:checkoutservice",
+     "x": 380,
+     "y": 360,
+     "score": 0.00133,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:currencyservice",
+     "x": 700,
+     "y": 140,
+     "score": 0.00051,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:adservice",
+     "x": 380,
+     "y": 40,
+     "score": 0.00046,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:emailservice",
+     "x": 700,
+     "y": 300,
+     "score": 0.0004,
+     "kind": "svc"
+    },
+    {
+     "id": "node:rca-worker",
+     "x": 330,
+     "y": 490,
+     "score": 0.00032,
+     "kind": "node"
+    }
+   ],
+   "edges": [
+    [
+     "frontend",
+     "productcatalogservice"
+    ],
+    [
+     "frontend",
+     "currencyservice"
+    ],
+    [
+     "frontend",
+     "cartservice"
+    ],
+    [
+     "frontend",
+     "recommendationservice"
+    ],
+    [
+     "frontend",
+     "shippingservice"
+    ],
+    [
+     "frontend",
+     "checkoutservice"
+    ],
+    [
+     "frontend",
+     "adservice"
+    ],
+    [
+     "checkoutservice",
+     "cartservice"
+    ],
+    [
+     "checkoutservice",
+     "productcatalogservice"
+    ],
+    [
+     "checkoutservice",
+     "currencyservice"
+    ],
+    [
+     "checkoutservice",
+     "shippingservice"
+    ],
+    [
+     "checkoutservice",
+     "emailservice"
+    ],
+    [
+     "checkoutservice",
+     "paymentservice"
+    ],
+    [
+     "recommendationservice",
+     "productcatalogservice"
+    ],
+    [
+     "cartservice",
+     "redis-cart"
+    ]
+   ],
+   "placement": {
+    "frontend": "rca-worker",
+    "checkoutservice": "rca-worker",
+    "cartservice": "rca-worker2",
+    "productcatalogservice": "rca-worker2",
+    "currencyservice": "rca-worker",
+    "paymentservice": "rca-worker2",
+    "shippingservice": "rca-worker2",
+    "emailservice": "rca-worker",
+    "recommendationservice": "rca-worker2",
+    "adservice": "rca-worker",
+    "redis-cart": "rca-worker2"
+   },
+   "summary": "Most likely root cause: svc:cartservice. Sequence: Kubernetes event ScalingReplicaSet on dep:cartservice -> Kubernetes event Killing on pod:cartservice-0 -> latency anomaly on svc:frontend (metrics)",
+   "timeline": [
+    {
+     "t_rel": -50,
+     "role": "effect",
+     "text": "latency anomaly on svc:frontend (metrics)"
+    },
+    {
+     "t_rel": -50,
+     "role": "effect",
+     "text": "span self-time anomaly on svc:frontend (traces)"
+    },
+    {
+     "t_rel": -4,
+     "role": "cause",
+     "text": "Kubernetes event ScalingReplicaSet on dep:cartservice"
+    },
+    {
+     "t_rel": -4,
+     "role": "cause",
+     "text": "Kubernetes event Killing on pod:cartservice-0"
+    },
+    {
+     "t_rel": -2,
+     "role": "effect",
+     "text": "error rate anomaly on svc:frontend (metrics)"
+    },
+    {
+     "t_rel": -2,
+     "role": "effect",
+     "text": "error spans originating here anomaly on svc:frontend (traces)"
+    }
+   ]
+  },
+  {
+   "fault": "oom_kill",
+   "truth": "svc:cartservice",
+   "ranked": [
+    [
+     "svc:cartservice",
+     0.10183
+    ],
+    [
+     "svc:paymentservice",
+     0.03046
+    ],
+    [
+     "svc:productcatalogservice",
+     0.02807
+    ],
+    [
+     "svc:frontend",
+     0.02387
+    ],
+    [
+     "node:rca-worker2",
+     0.00586
+    ]
+   ],
+   "nodes": [
+    {
+     "id": "svc:cartservice",
+     "x": 380,
+     "y": 200,
+     "score": 0.10183,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:paymentservice",
+     "x": 700,
+     "y": 380,
+     "score": 0.03046,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:productcatalogservice",
+     "x": 700,
+     "y": 60,
+     "score": 0.02807,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:frontend",
+     "x": 90,
+     "y": 230,
+     "score": 0.02387,
+     "kind": "svc"
+    },
+    {
+     "id": "node:rca-worker2",
+     "x": 620,
+     "y": 490,
+     "score": 0.00586,
+     "kind": "node"
+    },
+    {
+     "id": "svc:redis-cart",
+     "x": 700,
+     "y": 220,
+     "score": 0.00231,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:shippingservice",
+     "x": 380,
+     "y": 280,
+     "score": 0.00202,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:recommendationservice",
+     "x": 380,
+     "y": 120,
+     "score": 0.00199,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:checkoutservice",
+     "x": 380,
+     "y": 360,
+     "score": 0.00088,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:currencyservice",
+     "x": 700,
+     "y": 140,
+     "score": 0.00039,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:adservice",
+     "x": 380,
+     "y": 40,
+     "score": 0.00035,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:emailservice",
+     "x": 700,
+     "y": 300,
+     "score": 0.00031,
+     "kind": "svc"
+    },
+    {
+     "id": "node:rca-worker",
+     "x": 330,
+     "y": 490,
+     "score": 0.00025,
+     "kind": "node"
+    }
+   ],
+   "edges": [
+    [
+     "frontend",
+     "productcatalogservice"
+    ],
+    [
+     "frontend",
+     "currencyservice"
+    ],
+    [
+     "frontend",
+     "cartservice"
+    ],
+    [
+     "frontend",
+     "recommendationservice"
+    ],
+    [
+     "frontend",
+     "shippingservice"
+    ],
+    [
+     "frontend",
+     "checkoutservice"
+    ],
+    [
+     "frontend",
+     "adservice"
+    ],
+    [
+     "checkoutservice",
+     "cartservice"
+    ],
+    [
+     "checkoutservice",
+     "productcatalogservice"
+    ],
+    [
+     "checkoutservice",
+     "currencyservice"
+    ],
+    [
+     "checkoutservice",
+     "shippingservice"
+    ],
+    [
+     "checkoutservice",
+     "emailservice"
+    ],
+    [
+     "checkoutservice",
+     "paymentservice"
+    ],
+    [
+     "recommendationservice",
+     "productcatalogservice"
+    ],
+    [
+     "cartservice",
+     "redis-cart"
+    ]
+   ],
+   "placement": {
+    "frontend": "rca-worker",
+    "checkoutservice": "rca-worker",
+    "cartservice": "rca-worker2",
+    "productcatalogservice": "rca-worker2",
+    "currencyservice": "rca-worker",
+    "paymentservice": "rca-worker2",
+    "shippingservice": "rca-worker2",
+    "emailservice": "rca-worker",
+    "recommendationservice": "rca-worker2",
+    "adservice": "rca-worker",
+    "redis-cart": "rca-worker2"
+   },
+   "summary": "Most likely root cause: svc:cartservice. Sequence: Kubernetes event ScalingReplicaSet on dep:cartservice -> Kubernetes event Killing on pod:cartservice-0 -> memory anomaly on svc:cartservice (metrics) -> memory anomaly on pod:cartservice-0 (metrics) -> error rate anomaly on svc:frontend (metrics)",
+   "timeline": [
+    {
+     "t_rel": -4,
+     "role": "cause",
+     "text": "Kubernetes event ScalingReplicaSet on dep:cartservice"
+    },
+    {
+     "t_rel": -4,
+     "role": "cause",
+     "text": "Kubernetes event Killing on pod:cartservice-0"
+    },
+    {
+     "t_rel": -2,
+     "role": "effect",
+     "text": "error rate anomaly on svc:frontend (metrics)"
+    },
+    {
+     "t_rel": -2,
+     "role": "effect",
+     "text": "error spans originating here anomaly on svc:frontend (traces)"
+    },
+    {
+     "t_rel": 8,
+     "role": "cause",
+     "text": "memory anomaly on svc:cartservice (metrics)"
+    },
+    {
+     "t_rel": 8,
+     "role": "cause",
+     "text": "memory anomaly on pod:cartservice-0 (metrics)"
+    },
+    {
+     "t_rel": 14,
+     "role": "cause",
+     "text": "CPU anomaly on svc:cartservice (metrics)"
+    },
+    {
+     "t_rel": 14,
+     "role": "cause",
+     "text": "CPU anomaly on pod:cartservice-0 (metrics)"
+    },
+    {
+     "t_rel": 18,
+     "role": "cause",
+     "text": "Kubernetes event Unhealthy on pod:cartservice-0"
+    }
+   ]
+  },
+  {
+   "fault": "pod_kill",
+   "truth": "svc:cartservice",
+   "ranked": [
+    [
+     "svc:cartservice",
+     0.0859
+    ],
+    [
+     "svc:paymentservice",
+     0.03656
+    ],
+    [
+     "svc:frontend",
+     0.02074
+    ],
+    [
+     "svc:checkoutservice",
+     0.01338
+    ],
+    [
+     "svc:productcatalogservice",
+     0.00955
+    ]
+   ],
+   "nodes": [
+    {
+     "id": "svc:cartservice",
+     "x": 380,
+     "y": 200,
+     "score": 0.0859,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:paymentservice",
+     "x": 700,
+     "y": 380,
+     "score": 0.03656,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:frontend",
+     "x": 90,
+     "y": 230,
+     "score": 0.02074,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:checkoutservice",
+     "x": 380,
+     "y": 360,
+     "score": 0.01338,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:productcatalogservice",
+     "x": 700,
+     "y": 60,
+     "score": 0.00955,
+     "kind": "svc"
+    },
+    {
+     "id": "node:rca-worker2",
+     "x": 620,
+     "y": 490,
+     "score": 0.00353,
+     "kind": "node"
+    },
+    {
+     "id": "svc:redis-cart",
+     "x": 700,
+     "y": 220,
+     "score": 0.00213,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:shippingservice",
+     "x": 380,
+     "y": 280,
+     "score": 0.0019,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:recommendationservice",
+     "x": 380,
+     "y": 120,
+     "score": 0.00179,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:emailservice",
+     "x": 700,
+     "y": 300,
+     "score": 0.00134,
+     "kind": "svc"
+    },
+    {
+     "id": "node:rca-worker",
+     "x": 330,
+     "y": 490,
+     "score": 0.0008,
+     "kind": "node"
+    },
+    {
+     "id": "svc:currencyservice",
+     "x": 700,
+     "y": 140,
+     "score": 0.0006,
+     "kind": "svc"
+    },
+    {
+     "id": "svc:adservice",
+     "x": 380,
+     "y": 40,
+     "score": 0.0005,
+     "kind": "svc"
+    }
+   ],
+   "edges": [
+    [
+     "frontend",
+     "productcatalogservice"
+    ],
+    [
+     "frontend",
+     "currencyservice"
+    ],
+    [
+     "frontend",
+     "cartservice"
+    ],
+    [
+     "frontend",
+     "recommendationservice"
+    ],
+    [
+     "frontend",
+     "shippingservice"
+    ],
+    [
+     "frontend",
+     "checkoutservice"
+    ],
+    [
+     "frontend",
+     "adservice"
+    ],
+    [
+     "checkoutservice",
+     "cartservice"
+    ],
+    [
+     "checkoutservice",
+     "productcatalogservice"
+    ],
+    [
+     "checkoutservice",
+     "currencyservice"
+    ],
+    [
+     "checkoutservice",
+     "shippingservice"
+    ],
+    [
+     "checkoutservice",
+     "emailservice"
+    ],
+    [
+     "checkoutservice",
+     "paymentservice"
+    ],
+    [
+     "recommendationservice",
+     "productcatalogservice"
+    ],
+    [
+     "cartservice",
+     "redis-cart"
+    ]
+   ],
+   "placement": {
+    "frontend": "rca-worker",
+    "checkoutservice": "rca-worker",
+    "cartservice": "rca-worker2",
+    "productcatalogservice": "rca-worker2",
+    "currencyservice": "rca-worker",
+    "paymentservice": "rca-worker2",
+    "shippingservice": "rca-worker2",
+    "emailservice": "rca-worker",
+    "recommendationservice": "rca-worker2",
+    "adservice": "rca-worker",
+    "redis-cart": "rca-worker2"
+   },
+   "summary": "Most likely root cause: svc:cartservice. Sequence: Kubernetes event Killing on pod:cartservice-0 -> memory anomaly on svc:cartservice (metrics) -> memory anomaly on pod:cartservice-0 (metrics) -> Kubernetes event Unhealthy on pod:cartservice-0 -> error rate anomaly on svc:frontend (metrics)",
+   "timeline": [
+    {
+     "t_rel": -4,
+     "role": "cause",
+     "text": "Kubernetes event Killing on pod:cartservice-0"
+    },
+    {
+     "t_rel": -2,
+     "role": "effect",
+     "text": "error rate anomaly on svc:frontend (metrics)"
+    },
+    {
+     "t_rel": -2,
+     "role": "effect",
+     "text": "error spans originating here anomaly on svc:frontend (traces)"
+    },
+    {
+     "t_rel": 0,
+     "role": "effect",
+     "text": "error rate anomaly on svc:checkoutservice (metrics)"
+    },
+    {
+     "t_rel": 0,
+     "role": "effect",
+     "text": "error spans originating here anomaly on svc:checkoutservice (traces)"
+    },
+    {
+     "t_rel": 4,
+     "role": "cause",
+     "text": "memory anomaly on svc:cartservice (metrics)"
+    },
+    {
+     "t_rel": 4,
+     "role": "cause",
+     "text": "memory anomaly on pod:cartservice-0 (metrics)"
+    },
+    {
+     "t_rel": 18,
+     "role": "cause",
+     "text": "Kubernetes event Unhealthy on pod:cartservice-0"
+    }
+   ]
+  }
+ ]
+}

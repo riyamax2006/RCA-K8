@@ -1,0 +1,4 @@
+numpy
+networkx
+requests
+kubernetes   # only needed for the real-cluster event watcher
